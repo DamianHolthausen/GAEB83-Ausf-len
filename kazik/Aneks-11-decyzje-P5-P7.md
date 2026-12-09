@@ -50,3 +50,29 @@ Decyzje użytkownika – wdrażasz po kolei, każdy punkt z testem, kopia przed 
 - Trening wyłączony do oceny wyniku Neuwied przez użytkownika.
 - Test 4 wariantów (4B) dopiero po tej ocenie.
 ```
+
+---
+
+## Dopisek po kontroli 06 (2026-12-09, ok. 17:15)
+
+Wynik kontroli: ceny 1.1.2.1.210 = 199,03 €/m, .220 = 251,79 €/m, .230 = 13,47 €/m, Frechen 2.27 = 23,42 → 26,26 €/m (korekta Cu KFE (1145 − 890) × 768 ÷ 100 000 = 1,9584 €/m). Wszystkie sprawdzone ręcznie co do centa. FAGSI po zmianie w etapie 04: 72 ceny archiwalne, 0 różnic na 120 pozycjach F106487, OZ 1.1.1.1.10 pusta ze statusem „Manuell kalkulieren”.
+
+Klasyfikacja E.7 Neuwied: 1.1.1.1.10 NSHV, 1.1.1.1.20 NSUV (ilości „ca.”, aparat „1x 160 A” bez typu) i 1.1.1.1.30 Zähleranschlusssäule (bez listy części) – ręcznie; 1.1.5.1.10, 1.2.3.1.580, 1.2.4.1.120 – zwykła ścieżka.
+
+Uwaga dla użytkownika: opis NSUV 1.1.1.1.20 jest prawie dosłowną kopią NSHV 1.1.1.1.10 (te same 21× D02, 21× RCD, ok. 35× 1B10A, 60× 3B16A). Możliwy błąd kopiowania w LV – do wyjaśnienia pytaniem do projektanta (Bieterfrage).
+
+Blok do wklejenia Codexowi **po zakończeniu pełnej Neuwied** (nie przerywać wyceny):
+
+```
+Po zakończeniu pełnej Neuwied, przed kolejnymi zmianami:
+
+P5 – zawęzić:
+1. Uwaga „Vorbemerkung prüfen” tylko gdy cytat zawiera konkretne wymaganie materiałowe (np. halogenfrei, E30/E90/Funktionserhalt, konkretny Fabrikat/Typ, RAL/Farbe artykułu, IP/IK) ORAZ rodzaj składnika pozycji pasuje (kabel ↔ halogenfrei/Funktionserhalt; osprzęt ↔ Fabrikat/Farbe/IP).
+2. Nie traktować jako wymagań: obowiązków organizacyjnych (zgłoszenia, dokumentacja, rewizje, datenblätter), skal rysunków, ogólnych klauzul „gleichwertig”.
+3. Cytat zawsze jako pełne zdanie, bez duplikatów (ten sam tekst w kilku liniach = jedna uwaga).
+4. Test: Frechen 2.27 nie dostaje uwagi o zgłaszaniu zmian; osprzęt Frechen dostaje uwagę Busch-Jäger Busch-Balance SI / ocean.
+
+preisstand: dla cen DATANORM wpisywać „DATANORM <dostawca> <data pakietu>”, „historisch” tylko dla cen z archiwum ofert.
+```
+
+Otwarte pytanie do Codexa: czego dotyczą pliki `blad-importu-przed-korekta` i `kontrola-import-przed-korekt…` w folderze aneksu 11 i czy błąd naprawiono przed startem pełnej wyceny.
