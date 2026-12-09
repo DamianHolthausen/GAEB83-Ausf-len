@@ -76,3 +76,18 @@ preisstand: dla cen DATANORM wpisywać „DATANORM <dostawca> <data pakietu>”,
 ```
 
 Otwarte pytanie do Codexa: czego dotyczą pliki `blad-importu-przed-korekta` i `kontrola-import-przed-korekt…` w folderze aneksu 11 i czy błąd naprawiono przed startem pełnej wyceny.
+
+---
+
+## Przyspieszenie wyceny (do kolejki po zakończeniu pełnej Neuwied)
+
+Stan: 64–92 s na pozycję, ok. 3 h na 165 pozycji Neuwied. Przyczyna nieznana – najpierw pomiar. Bieżącego przebiegu nie przerywać ani nie mierzyć w trakcie.
+
+```
+Po zakończeniu pełnej Neuwied – przyspieszenie, najpierw pomiar, bez zmiany wyników:
+
+1. Pomiar: na 10 pozycjach Neuwied (różne rodziny) zmierz czas każdego etapu: wczytanie modelu, wywołania modelu (liczba i czas), wyszukiwanie DATANORM, wyszukiwanie KFE, odczyt archiwum, bramki, zapis. Tabela: etap, łączny czas, % całości.
+2. Propozycja: 3 największe zyski z szacunkiem oszczędności. Do rozważenia: model ładowany raz na przebieg, indeksy w pamięci, cache wyników wyszukiwania, pomijanie modelu gdy decyzję podejmuje kod (E.7, Manuell kalkulieren), równoległe liczenie pozycji (ile rdzeni/RAM ma Dell).
+3. Warunek: po przyspieszeniu te same 50 pozycji Neuwied i 5 kontroli Frechen muszą dać identyczne wyniki (stany, ceny, uwagi) – porównanie pozycja po pozycji. Wszystkie testy zielone.
+Nic nie wdrażaj przed moją akceptacją propozycji.
+```
