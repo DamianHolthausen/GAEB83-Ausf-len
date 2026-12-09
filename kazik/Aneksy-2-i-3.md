@@ -1,8 +1,16 @@
 # Aneksy nr 2 i nr 3 (stan po kroku 4)
 
-Rozszerzenie głównych instrukcji (Kazik-KOMPLET.md, polecenie audytu, Aneks nr 1 w wersji 2). Niczego nie uchyla. Część I to diagnoza testu 18 pozycji (Aneks nr 2). Część II to próba pełnej oferty ze sprawdzeniem przez użytkownika (Aneks nr 3).
+Rozszerzenie głównych instrukcji (Kazik-KOMPLET.md i wcześniejsze polecenia). Niczego nie uchyla. Część I to diagnoza testu 18 pozycji (Aneks nr 2). Część II to próba pełnej oferty ze sprawdzeniem przez użytkownika (Aneks nr 3).
 
 Kolejność: przeszukanie z części II krok A możesz robić równolegle z częścią I, bo oba są tylko odczytem. Wycena z części II krok B startuje dopiero po oddaniu raportu z części I i po mojej zgodzie.
+
+## Stan bazowy i ścieżka robocza
+
+- Kroki 1–4 są wykonane i stanowią bazę: kopia 29 plików z SHA-256 w manifest.json, bramki dowodów, X, 7 pól diagnostycznych, preisrechnung.py, blokada automatycznej promocji w verify_release, odczyt kontekstu, odczyt zwrotny X84/MDB, spójne instrukcje i mapy. Nie cofaj ich i nie wdrażaj ponownie.
+- Jedna ścieżka robocza: wszystko, co powstaje w ramach tych aneksów (raport, tabele, skrypty pomiarowe, wyniki powtórzonych testów, kopie MDB do odczytu, X84/MDB i arkusz oceny z części II), zapisuj pod tmp/kazik-deepseek/, w nowym podkatalogu z datą. Podaj jego nazwę na początku raportu.
+- Starsze pliki wyników w tmp/ tylko czytaj tam, gdzie leżą. Nie przenoś ich i nie nadpisuj.
+- Trening: w czasie diagnozy kandydat ma pozostać Adapter-003058. Jeśli zadanie Windows „Qwen - Dauertraining GAEB” działa i tworzy nowe partie, zgłoś to na początku raportu i zapytaj mnie, zanim cokolwiek z nim zrobisz.
+- Oddaj jeden raport w ścieżce roboczej i krótkie podsumowanie w odpowiedzi. Na końcu wypisz punkty, w których czekasz na moją decyzję.
 
 # Część I: diagnoza testu 18 pozycji (Aneks nr 2)
 
@@ -24,6 +32,8 @@ Podaj tabelę wszystkich 18 przypadków, osobno dla odniesienia i dla Adapter-00
 - decyzja bramki (przepuszczone / zablokowane i dlaczego);
 - wynik końcowy, który trafiłby do X84 i MDB;
 - ocena: trafione / błąd, osobno dla warstwy modelu i dla wyniku końcowego.
+
+Jeśli surowe odpowiedzi modelu nie zostały zapisane, wolno powtórzyć test na tych samych 18 przypadkach, bez żadnych zmian w kodzie i danych. Wynik powtórki zapisz w ścieżce roboczej i podaj, czy zgadza się z pierwszym przebiegiem.
 
 Napisz, który adapter jest odniesieniem w tym teście i z jaką wersją instrukcji (SHA-256) oba były mierzone.
 
@@ -55,7 +65,7 @@ Zaklasyfikuj każdy przypadek do jednej z grup:
 
 Policz na tych samych 18 przypadkach wynik reguły bez modelu: po bramce dowodów wybierz kandydata, jeśli dokładnie jeden spełnia wszystkie obowiązkowe cechy, w każdym innym przypadku X. Czas i przeliczenia liczy kod.
 
-Podaj wynik w tym samym układzie co w punkcie 1. To jest pomiar na istniejącym kodzie; jeśli wymaga nowego skryptu, zapisz go pod tmp/kazik-deepseek/ i nie podłączaj do wyceny.
+Podaj wynik w tym samym układzie co w punkcie 1. To jest pomiar na istniejącym kodzie; jeśli wymaga nowego skryptu, zapisz go w ścieżce roboczej i nie podłączaj do wyceny.
 
 ## 5. Dane do decyzji o modelu
 
@@ -71,9 +81,16 @@ Tylko zebranie danych, bez pobierania i bez treningu:
 - Zaproponuj nowy odseparowany zestaw do odbioru, 40–60 pozycji, z tymi samymi kategoriami. Podaj, z jakich źródeł go zbudujesz i jak sprawdzisz brak przecieku (suma kontrolna, rodzina, opis zakresu). Nie buduj go jeszcze.
 - Każdy z pięciu potwierdzonych błędów ma po naprawie dostać własny test regresyjny kodu. Na razie tylko je opisz.
 
-## 7. Zaległe punkty
+## 7. Zaległe punkty audytu
 
-Domknij w tym samym raporcie brakujące punkty z Aneksu nr 1 w wersji 2: odwołania plik + linia dla zmian z kroków 2–4, rozkład A/B/C/X w danych treningowych, rozbicie obu plików z wcześniejszymi testami, wyjaśnienie wskaźnika Adapter-000002, diagnoza otwartej pozycji Frechen 2.3, punkt E.4.
+Domknij w tym samym raporcie. Lista jest kompletna, nie potrzebujesz do niej wcześniejszych aneksów:
+- lista plików, funkcji i linii zmienionych w krokach 2–4;
+- miejsca wczytania instrukcji w treningu, wycenie i sprawdzianach oraz rzeczywisty wpis z dziennika trenera z obecnym SHA-256;
+- gdzie parser i punktacja przyjmują X w zadaniu „Katalogvariante” i w wyborze składnika A/B/C/X;
+- rozkład poprawnych odpowiedzi A/B/C/X w przykładach treningowych i czy kolejność kandydatów jest losowana;
+- rozbicie plików tmp/Kazik-Komponentenvergleich-003050.json i tmp/Kazik-Positionsvergleich-003049-003050.json: dla każdego przypadku odpowiedź modelu, poprawna odpowiedź, kategoria;
+- co oznacza wskaźnik Adapter-000002 przy kandydacie Adapter-003058 i który adapter faktycznie liczy wycenę;
+- Frechen 2.3: dokładne zdanie o cynkowaniu z X83 i miejsce, z którego pochodzi, zapis z KFE (strona, wiersz, opis wspólny), zapisane pola powod_otwarcia i brakujacy_dowod. Reguły dopasowania powierzchni nie zmieniaj; decyzję podejmuję ja.
 
 Potwierdź na końcu: kolejka niepowiększona, adapter niepromowany, trener w stanie takim jak w manifest.json albo opisz różnicę.
 
@@ -84,7 +101,7 @@ Referencją w tej próbie jest moja ocena, nie plik wzorcowy. Zastępuje to brak
 ## Krok A: znajdź na tym komputerze ofertę X83 bez wyceny
 
 Zasady przeszukania:
-- Tylko odczyt. Niczego nie przenoś, nie kopiuj poza tmp/kazik-deepseek/, nie zmieniaj i nie usuwaj.
+- Tylko odczyt. Niczego nie przenoś, nie kopiuj poza ścieżkę roboczą, nie zmieniaj i nie usuwaj.
 - Szukaj na wszystkich dyskach lokalnych plików GAEB zapytań: .x83, .d83, .p83, także w archiwach ZIP, jeśli da się je odczytać bez rozpakowywania w miejscu.
 - Otwieraj wyłącznie pliki GAEB i pliki źródeł Kazika. Innych dokumentów nie czytaj.
 - Nie uruchamiaj Labelwina. Bazy MDB czytaj tylko na lokalnych kopiach.
