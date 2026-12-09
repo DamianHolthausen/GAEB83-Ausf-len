@@ -104,3 +104,33 @@ Nie przerywaj wyceny i nie uruchamiaj niczego obciążającego. Tylko odczyt zap
 5. Na tej podstawie: co prawdopodobnie zjada czas i 3 propozycje przyspieszenia z szacunkiem oszczędności. Oddziel fakty z logów od przypuszczeń.
 Nic nie zmieniaj w kodzie.
 ```
+
+---
+
+## Decyzja: zatrzymać pełną Neuwied (stan 71/165), naprawić zestawy
+
+Powód: z 71 pozycji wycenione tylko 3 kable; najwolniejsze pozycje (osprzęt 4449, ok. 2,2 min/poz.) i tak kończą otwarte. Proponowane przyspieszenia dawały 10–20 min na ok. 4 h. Kazik nie składa zestawów wymienionych w LV (np. 1.1.2.3.20: Hager A1 + Rahmen + Schalterdose + 8 m NYM 3x2,5). Zgodnie z regułą użytkownika „zestaw niewyspecyfikowany pusty” – zestaw wyspecyfikowany ma być wyceniony.
+
+```
+Zatrzymaj wycenę Neuwied po zapisie bieżącej pozycji. Zachowaj wszystkie zapisane wyniki. Przywróć usypianie i Windows Update. Trening wyłączony.
+
+Potem wdrażasz po kolei, każdy punkt z testem, kopia przed zmianą, manifest SHA-256:
+
+1. Licznik czasu etapów w każdej pozycji: model (liczba wywołań i czas), DATANORM, KFE, archiwum, bramki. Zapis w checkpoincie.
+
+2. Wczesne zakończenie: gdy brak obowiązkowego dowodu przesądza o otwarciu pozycji, nie szukać dalszych składników. Wynik pozycji (stan, powód) bez zmian.
+
+3. Zestawy wyspecyfikowane w LV (zasada użytkownika: zestaw niewyspecyfikowany pusty → wyspecyfikowany wyceniamy):
+– gdy LV wymienia części (np. Steckdose + Rahmen + Schalterdose + „8 m Mantelleitung 3x2,5mm²”), Kazik wycenia część po części: każda część z dowodem ceny (DATANORM z miedzią wg P6 / archiwum / KFE), ilość części z LV, czas z KFE dla całego zestawu lub sumy części;
+– producent podany w LV (np. Hager A1) → szukać tego producenta; inny producent tylko z uwagą „gleichwertig”;
+– brak dowodu dla którejkolwiek części → pozycja otwarta z nazwą brakującej części;
+– „inkl. Leitungsanteil” BEZ długości → otwarta, powód „Länge Leitungsanteil fehlt”;
+– drobny materiał (Befestigungs-/Kleinmaterial) nie blokuje – uwaga, jeśli brak dowodu.
+Testy: 1.1.2.3.20 (Doppelsteckdose Hager A1 + 8 m NYM-J 3x2,5) wyceniona z rozbiciem; 1.1.2.1.170 (Stromkreiszuleitung bez długości) otwarta.
+
+4. P5 zawęzić i poprawić preisstand – według bloku z Aneksu 11 (dopisek po kontroli 06).
+
+5. Ponowna wycena tylko pozycji rodziny 4449 i 4441 z pierwszych 71 Neuwied + 5 kontroli Frechen + 3 kable (.210/.220/.230 muszą zostać 199,03 / 251,79 / 13,47).
+Raport: ile wycenionych przed/po, każda nowo wyceniona z rozbiciem części (artykuł, cena, Cu, ilość, czas, cena €/jm), tabela czasu etapów.
+Wszystkie testy zielone. Czekaj na moją ocenę przed dalszą wyceną.
+```
