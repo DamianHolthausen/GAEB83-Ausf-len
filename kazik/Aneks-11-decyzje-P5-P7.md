@@ -150,3 +150,40 @@ Wszystkie testy zielone. Czekaj na moją ocenę przed dalszą wyceną.
 - Postęp: o 18:10 19 z 45 pozycji, średnio **39,7 s/poz.** (przed zmianami ok. 88 s) – wczesne zakończenie przyspieszyło ok. dwukrotnie. Szacowany koniec ok. 18:50. Usypianie wyłączone na czas próby, skrypt `czuwaj-zasilanie.ps1` przywraca 120 min po zakończeniu.
 
 Do sprawdzenia w raporcie końcowym: liczba wycenionych pozycji 4449 (przed: 0), rozbicie zestawu 97,23 € co do centa, ceny 5 kontroli Frechen (2.27 = 26,26 €/m), brak cen z internetu, tabela czasu etapów.
+
+---
+
+## Raport próby 45 pozycji i decyzje o Leitungsanteil (2026-12-09 wieczór)
+
+Wynik próby: Neuwied 4/40 wycenione (przed 3), Frechen 3/5 bez zmian. 1.1.2.3.20 = 97,23 €/szt. sprawdzone ręcznie co do centa (materiał 36,6670 + robocizna 23,7667 + 36,8000). Ceny wyłącznie z DATANORM Sonepar/ELDIS. Kontrole: kable 199,03 / 251,79 / 13,47, Frechen 2.3 / 2.27 / 5.28 = 105,26 / 26,26 / 14,62 – bez zmian; zbędna uwaga P5 przy 2.27 usunięta.
+Główna blokada: „Länge Leitungsanteil fehlt” w 23 pozycjach. Czas: model 99,5% (29 wywołań, 2 378 s, ok. 82 s/wywołanie); DATANORM+KFE+bramki < 13 s.
+
+Decyzje użytkownika:
+1. „inkl. Leitungsanteil” bez długości → 15 m na punkt, uwaga „Leitungslänge angenommen: 15 m”.
+2. Przekrój, gdy LV go nie podaje: gniazdko/łącznik 230V → NYM-J 3x2,5; oprawa/Leuchtenauslass 230V → NYM-J 3x1,5; E-Anschluß 230V → NYM-J 3x2,5; E-Anschluß 400V do 6,5 kW → NYM-J 5x2,5; do 12 kW → NYM-J 5x4; do 28 kW → NYM-J 5x10. Przekrój podany w LV ma pierwszeństwo.
+3. Czas układania tego przewodu: KFE 01.050.1300, 3,0 min/m, uwaga „Verlegeart nicht angegeben”.
+
+```
+Raport przyjęty. Decyzje użytkownika – wdrażasz po kolei, każdy punkt z testem, kopia przed zmianą, manifest SHA-256, decyzje dopisz do Anweisung-Eigenkalkulation.md i Preisregeln.json:
+
+1. Leitungsanteil bez długości: 15 m na punkt, uwaga „Leitungslänge angenommen: 15 m”. Długość podana w LV ma pierwszeństwo.
+
+2. Przekrój, gdy LV go nie podaje (podany w LV ma pierwszeństwo):
+– gniazdko / łącznik 230V → NYM-J 3x2,5
+– oprawa / Leuchtenauslass 230V → NYM-J 3x1,5
+– E-Anschluß 230V (urządzenie) → NYM-J 3x2,5
+– E-Anschluß 400V do 6,5 kW → NYM-J 5x2,5
+– E-Anschluß 400V do 12 kW → NYM-J 5x4
+– E-Anschluß 400V do 28 kW → NYM-J 5x10
+Uwaga „Leitungsquerschnitt angenommen: <typ>”. Moc powyżej 28 kW lub brak mocy przy 400V → otwarta.
+
+3. Czas układania tego przewodu: KFE 01.050.1300, 3,0 min/m, uwaga „Verlegeart nicht angegeben”. Miedź wg P6 (1 145, z mnożnikiem 1,45).
+
+4. Sprawdź z tekstu DATANORM: 0899734 ma „erhöhter Berührungsschutz”, 0898501 to ramka 2-fach właściwej serii. Jeśli nie – popraw wybór i pokaż.
+
+5. Model (99,5% czasu, 82 s/wywołanie): na 3 wywołaniach pokaż długość promptu i odpowiedzi w tokenach, czy działa tryb thinking Qwen3, max_new_tokens, CPU/GPU. Zaproponuj zmianę (np. enable_thinking=False, limit tokenów) i zmierz na tych samych 3 wywołaniach – decyzje muszą być identyczne. Nie wdrażaj bez mojej akceptacji.
+
+6. Ponów próbę tych samych 40 pozycji Neuwied + 5 kontroli Frechen + 3 kable (199,03 / 251,79 / 13,47 bez zmian).
+Raport: wycenione przed/po, każda nowo wyceniona z rozbiciem (artykuły, ceny, Cu, długość, przekrój, czas, cena €/jm, uwagi), lista pozostałych otwartych z powodem, tabela czasu etapów.
+Trening wyłączony. Usypianie zablokowane na czas próby i przywrócone po niej.
+```
