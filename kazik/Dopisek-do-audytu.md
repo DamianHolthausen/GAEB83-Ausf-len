@@ -1,4 +1,12 @@
-Uzupełnienie poprzedniego polecenia. Zakaz zmian obowiązuje dalej: tylko audyt i plan, czekasz na moje „jedziemy z tym planem”.
+# Aneks nr 1 do głównych instrukcji
+
+To jest rozszerzenie głównych instrukcji, czyli pliku Kazik-KOMPLET.md (sekcje A–E) i mojego polecenia audytu. Traktuj wszystkie trzy teksty jako jedno zadanie.
+
+- Aneks niczego nie zastępuje ani nie uchyla. Dokłada dodatkowe punkty do audytu i do planu.
+- Wykonaj go w tym samym raporcie, nie jako osobną pracę.
+- Jeśli coś w aneksie kłóci się z głównymi instrukcjami, nie rozstrzygaj sam: opisz sprzeczność w raporcie i zapytaj mnie.
+- Zakaz zmian obowiązuje dalej: tylko audyt i plan, czekasz na moje „jedziemy z tym planem”.
+- Kolejne uzupełnienia będę oznaczać jako Aneks nr 2, nr 3 itd. Obowiązują wszystkie naraz.
 
 Na początku raportu zapisz stan wyjściowy:
 - czy zadanie Windows „Qwen - Dauertraining GAEB” działa;
