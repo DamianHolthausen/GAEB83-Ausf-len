@@ -91,3 +91,16 @@ Po zakończeniu pełnej Neuwied – przyspieszenie, najpierw pomiar, bez zmiany 
 3. Warunek: po przyspieszeniu te same 50 pozycji Neuwied i 5 kontroli Frechen muszą dać identyczne wyniki (stany, ceny, uwagi) – porównanie pozycja po pozycji. Wszystkie testy zielone.
 Nic nie wdrażaj przed moją akceptacją propozycji.
 ```
+
+### Analiza czasu już teraz – sam odczyt zapisów, bez przerywania przebiegu
+
+```
+Nie przerywaj wyceny i nie uruchamiaj niczego obciążającego. Tylko odczyt zapisanych checkpointów i logów bieżącego przebiegu Neuwied:
+
+1. Czas każdej zapisanej pozycji (różnica znaczników czasu): min, średnia, max, suma.
+2. Czas wg rodziny, wg stanu (kalkuliert / mit Hinweis / offen / Manuell kalkulieren) i wg tego, czy model był wywołany.
+3. 10 najwolniejszych pozycji: OZ, czas, ile wywołań modelu, ile wyszukiwań DATANORM/KFE, czy było archiwum.
+4. Czy pozycje „Manuell kalkulieren” (E.7) też trwają długo – jeśli tak, to czas idzie na nic.
+5. Na tej podstawie: co prawdopodobnie zjada czas i 3 propozycje przyspieszenia z szacunkiem oszczędności. Oddziel fakty z logów od przypuszczeń.
+Nic nie zmieniaj w kodzie.
+```
