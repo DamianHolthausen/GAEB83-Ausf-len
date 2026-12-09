@@ -101,3 +101,48 @@ Jednostki w MDB, moje „jedziemy” dla tej zmiany:
 ```
 
 Wariant: jeśli Labelwin ma dostać `psch` zamiast `paus`, druga linia brzmi „paus zapisuj jako psch”. Zapisu `paus` nie potwierdzono w historycznych MDB.
+
+---
+
+# Rozstrzygnięcie E.1 / E.6 (wysłane agentowi, zapisane w manifest.json)
+
+Agent zgłosił sprzeczność: E.1 wymaga, żeby koszyk KFE potwierdzał pełny zakres pozycji, a E.6 punkt 3 pozwala wycenić pozycję z uwagą, gdy KFE milczy o robotach towarzyszących. Decyzja użytkownika: E.6 jest wyjątkiem od E.1.
+
+```text
+Decyzja: tak. E.6 jest wyjątkiem od E.1 dla koszyków KFE.
+- Koszyk KFE wolno użyć, gdy potwierdza główny zakres pozycji (rodzaj roboty i przedmiot, jednostka, sposób montażu, wymiar lub klasa wymiaru) i nie przeczy żadnemu wymaganiu LV.
+- Roboty towarzyszące i cechy, o których KFE milczy, nie blokują wyceny. Pozycja dostaje stan „kalkuliert mit Hinweis” i uwagę w raporcie.
+- Z E.1 pozostaje bez zmian: dla tego samego zakresu nie mieszaj koszyka KFE z pojedynczymi artykułami i nie rozbijaj sumy koszyka na artykuły.
+- Zapisz to rozstrzygnięcie w manifest.json przy E.1 i E.6.
+Wdróż E.6 według Aneksu nr 9 i powtórz próbę pięciu pozycji Frechen.
+
+Jednostki kg, m2, paus i pusta jednostka: na razie bez zmian w kodzie. Podaj tylko, czy kg, m2 i paus występują w historycznych MDB z Labelwina i w jakim zapisie, oraz pokaż pełny opis pozycji Frechen OZ 8.14 z pustą jednostką.
+```
+
+---
+
+# Pytanie kontrolne: kto wykonuje wycenę
+
+Cel: potwierdzić, że decyzje wyceny podejmuje kod Kazika i lokalny model, a agent tylko poprawia kod i uruchamia próby.
+
+```text
+Pytanie kontrolne, tylko odczyt:
+- Potwierdź, że w próbach Frechen i w planowanej próbie Neuwied wszystkie decyzje wyceny (frazy wyszukiwania, wybór artykułu, wybór wiersza KFE, cena, czas, stan pozycji) podejmuje kod Kazika i lokalny model, a nie Ty.
+- Dla skryptów proba.py, proba-frechen.py i podsumuj-frechen.py podaj, które funkcje produkcyjne wywołują (plik i linia) i czy zawierają jakąkolwiek własną logikę doboru, filtrowania albo liczenia. Jeśli tak, wypisz ją.
+- Podaj, czy w którejkolwiek próbie ręcznie podałeś artykuł, wiersz KFE, cenę, czas albo frazę wyszukiwania.
+- Dla ostatniej próby pięciu pozycji Frechen rozpisz dla każdej pozycji, co zrobił model (frazy, wybór A/B/C/X), a co kod.
+Zasada na przyszłość: Ty poprawiasz kod i instrukcje po mojej decyzji, wycenę wykonuje wyłącznie Kazik. Jeśli próba wymaga Twojej ingerencji w wynik, zatrzymaj się i zgłoś to.
+```
+
+---
+
+# Stan decyzji po Aneksie nr 9
+
+| Nr | Decyzja | Stan |
+|---|---|---|
+| E.5 | „verzinkt” wystarcza dla koryt, gdy X83 dopuszcza cynkowanie ogniowe lub Sendzimira | wdrożone, wpisane do punktu 2 instrukcji |
+| E.6 | dla wierszy KFE wymagany wprost tylko główny zakres; reszta jako uwaga | zatwierdzone, pierwsze wdrożenie cofnięte, poprawka w kolejce |
+| E.1 / E.6 | E.6 jest wyjątkiem od E.1 dla koszyków KFE | zatwierdzone, zapisane w manifeście |
+| Jednostki | Stück i warianty → St.; Satz → Set | wdrożone |
+| Jednostki | kg, m2, paus bez zmiany; pusta zatrzymuje eksport | do wysłania po poprawce E.6 |
+| Kontrola | kto wykonuje wycenę | pytanie w kolejce, bez odpowiedzi |
