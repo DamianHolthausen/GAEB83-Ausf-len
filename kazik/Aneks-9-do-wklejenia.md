@@ -82,3 +82,22 @@ Poprawka wdrożenia E.6, moje „jedziemy” dla tej zmiany:
 - Przed ponownym wdrożeniem potwierdź, że SHA-256 plików produkcyjnych zgadzają się ze stanem sprzed E.6.
 Potem powtórz próbę pięciu pozycji Frechen.
 ```
+
+---
+
+# Decyzja o jednostkach w MDB (kg, m2, paus, pusta jednostka)
+
+Ustalenia agenta z 15 historycznych MDB: `kg` występuje w STB.mdb (1 pozycja), `m2` w BFBB1.mdb (16 pozycji), `paus` nie występuje. Frechen OZ 8.14 („Rauchmelder Standard”, ilość 60, GAEB-ID I94157) ma w X83 pustą jednostkę. Neuwied ma wszystkie jednostki zmapowane.
+
+Do wklejenia po zakończeniu poprawki E.6 i próby Frechen:
+
+```text
+Jednostki w MDB, moje „jedziemy” dla tej zmiany:
+- kg i m2 zapisuj w MDB bez zmiany. Podstawa: występują w historycznych STB.mdb i BFBB1.mdb.
+- paus zapisuj bez zmiany.
+- Pusta jednostka w X83 nadal zatrzymuje eksport z komunikatem zawierającym OZ i GAEB-ID. Nie uzupełniaj jej samodzielnie. Zaproponuj, jak mogę podać jednostkę dla pojedynczej pozycji w osobnym pliku decyzji, bez zmiany X83.
+- Dodaj testy: kg i m2 przechodzą bez zmiany; pusta jednostka zatrzymuje eksport.
+- Kopie z SHA-256, wszystkie testy przed i po.
+```
+
+Wariant: jeśli Labelwin ma dostać `psch` zamiast `paus`, druga linia brzmi „paus zapisuj jako psch”. Zapisu `paus` nie potwierdzono w historycznych MDB.
