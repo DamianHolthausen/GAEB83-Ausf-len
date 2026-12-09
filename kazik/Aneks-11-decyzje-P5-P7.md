@@ -214,3 +214,31 @@ B. Eksperymenty na tych samych 3 wywołaniach (każdy osobno, zmierz czas i por�
 
 C. Wynik: tabela eksperyment → czas, czy odpowiedź identyczna. Wskaż przyczynę (fakt z pomiaru) i propozycję zmiany dającej największy zysk przy identycznych decyzjach. Nie wdrażaj bez mojej akceptacji. Potem kontynuuj punkt 6 (próba 40 pozycji) na obecnych ustawieniach.
 ```
+
+---
+
+## Próba B6 – wynik i kolejne decyzje (2026-12-09, ok. 20:40)
+
+Wynik: Neuwied 8/40 wycenione (było 4), Frechen 3/5 bez zmian, żadna cena bez dowodu, kontrole bez zmian. Nowe: 1.1.2.1.170 = 92,86; .180 = 100,80; .190 = 129,51; .200 = 157,70 €/St (15 m NYM-J 3x1,5 / 3x2,5 / 5x2,5 / 5x6, 45 min, Cu baza 150) – sprawdzone ręcznie co do centa.
+Czas: przebieg 45 pozycji 226 s z B6 (1 195 s pełny prompt); model 193 s vs 1 159 s. B6 zostaje.
+Model: 0/13 zgodnego JSON w obu wariantach; SKU w dowodach ceny te same – wycenę robi kod.
+
+Decyzje użytkownika:
+1. E-Anschluß = przewód 15 m wg tabeli + podłączenie urządzenia (czas z KFE), bez dodatkowego materiału (wariant A).
+2. Leuchtenauslass / Lüfteranschluss bez napięcia → 230V, NYM-J 3x1,5.
+
+```
+Raport B6 przyjęty, B6 zostaje. Decyzje użytkownika – wdrażasz po kolei, każdy punkt z testem, kopia przed zmianą, manifest SHA-256, decyzje dopisz do Anweisung-Eigenkalkulation.md i Preisregeln.json:
+
+1. „E-Anschluß … inkl. Leitungsanteil” = przewód 15 m (lub długość z LV) wg tabeli przekrojów + podłączenie urządzenia: czas podłączenia z KFE (wiersz dla przyłącza urządzenia o danym napięciu/mocy), bez dodatkowego materiału. Uwaga „Geräteanschluss: nur Anschluss, Gerät bauseits”. Brak wiersza KFE dla podłączenia → otwarta z nazwą brakującego czasu.
+
+2. Leuchtenauslass i Lüfteranschluss bez podanego napięcia → 230V, NYM-J 3x1,5, uwaga „Spannung angenommen: 230V”.
+
+3. Gniazdka i łączniki z „Weitere LV-Leistungen und Bauteile nicht vollständig belegt” (1.1.2.3.40–150): dla każdej pokaż, czego dokładnie brakuje (cytat z LV + brakujący składnik/czas). Jeśli brakuje tylko przewodu – stosuj 15 m i tabelę przekrojów jak w pkt 1 i 2.
+
+4. 1.1.2.3.140 i 1.1.2.3.170 („Vorgegebener Leitungstyp separat nachzuweisen”): pokaż pełny tekst LV, wymagany typ przewodu i dlaczego nie znaleziono go w DATANORM. Nie zmieniaj reguł dla nich.
+
+5. Ponów próbę: 40 pozycji Neuwied + 5 Frechen + 3 kable. Kontrole bez zmian (199,03 / 251,79 / 13,47; 2.3 / 2.27 / 5.28 = 105,26 / 26,26 / 14,62; 1.1.2.3.20 = 97,23; 1.1.2.1.170–.200 = 92,86 / 100,80 / 129,51 / 157,70).
+Raport: wycenione przed/po, każda nowo wyceniona z rozbiciem (artykuły, ceny, Cu, długość, przekrój, czas z wierszem KFE, cena €/jm, uwagi), lista pozostałych otwartych z powodem pogrupowanym (ile pozycji na powód), czas próby.
+Trening wyłączony. Usypianie zablokowane na czas próby i przywrócone po niej.
+```
