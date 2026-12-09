@@ -1,0 +1,52 @@
+# Aneks 11 – decyzje użytkownika, P5–P7 i pełna Neuwied (2026-12-09)
+
+Blok do wklejenia Codexowi w całości.
+
+```
+Decyzje użytkownika – wdrażasz po kolei, każdy punkt z testem, kopia przed zmianą, manifest z SHA-256 (sumy „po” zapisywane po każdym etapie osobno). Decyzje dopisz do Anweisung-Eigenkalkulation.md (punkt 6) i Preisregeln.json.
+
+1. MIEDŹ (zmiana P6)
+- Kupfernotiz.json = stała stawka ustawiana przez użytkownika, bez daty i źródła. Teraz 1 145 €/100 kg. Kazik zawsze jej używa. Pozycja kablowa otwarta tylko, gdy stawki w pliku brak.
+- Nic nie doliczamy (bez 1% Bezugskosten).
+- DATANORM: dopłata €/m = (stawka − baza z rekordu B) × kg/km ÷ 100 000. Doliczana do ceny zakupu PRZED mnożnikiem – mnożnik 1,45 obejmuje cenę bazową i miedź.
+- KFE: wszędzie stawka użytkownika. Dla koszyków z własną bazą Cu (np. Cu 890) doliczyć (stawka − baza KFE) × waga Cu z KFE ÷ 100 000 do materiału netto, przed mnożnikiem 1,45.
+- Uwaga przy każdym kablu z miedzią: „Cu-Zuschlag mit fester Kupferbasis <stawka> €/100 kg”.
+- MDB dla Labelwina: jak w historycznych eksportach – miedź wliczona w EK, pola cugewicht/cudel/cumenge = 0, cubruttomulti = 1.
+
+2. ROBOCIZNA
+- Zawsze 92 €/h dla wszystkich pozycji. Stawki 55 i 112 nie są używane – usuń je z reguł lub oznacz jako nieużywane.
+
+3. SPOSÓB UKŁADANIA (P7 – potwierdzone)
+- „fertig verlegt” bez sposobu układania → KFE 01.23 (istniejąca trasa), uwaga „Verlegeart nicht angegeben, Kabeltrasse angenommen”, stan najwyżej „kalkuliert mit Hinweis”.
+
+4. E.7 – NOWE BRZMIENIE (zastępuje poprzednie)
+- NSHV: zawsze wycenia użytkownik. Kazik zostawia otwartą, „Manuell kalkulieren”.
+- NSUV / UV / Unterverteilung, Zähleranschlusssäule, Zählerschrank:
+  – rozpisane na części z ilościami i opisem (obudowa, aparaty, liczby sztuk) → Kazik wycenia część po części, z dowodem ceny i czasu dla każdej części; brak dowodu jednej części → pozycja otwarta;
+  – opisane ogólnie, bez ilości lub bez dokładnego opisu → otwarta, „Manuell kalkulieren”.
+- Pokaż klasyfikację Neuwied 1.1.1.1.10, 1.1.1.1.20, 1.1.1.1.30, 1.1.5.1.10, 1.2.3.1.580, 1.2.4.1.120: krótki opis, czy rozpisane z ilościami, decyzja.
+
+5. P5 – wdrożyć zgodnie z wcześniejszym planem
+- Lista „Anforderungen aus Vorbemerkungen” z cytatem i linią X83 na początku szkicu.
+- Pozycje z pasującym składnikiem: uwaga „Vorbemerkung prüfen: <cytat>”, stan najwyżej „kalkuliert mit Hinweis”, bez zmiany artykułu i ceny.
+- Normy DIN/VDE/VOB, napięcia sieci, skale rysunków nie dają uwagi.
+
+6. KONTROLA PRZED PEŁNYM PRZEBIEGIEM
+- Przelicz Neuwied 1.1.2.1.210, .220, .230 ze stawką 1 145. Oczekiwane (sprawdzone ręcznie):
+  .210: 15,2883 + 93,4206 = 108,7089 × 1,45 = 157,6279 + 41,40 = 199,03 €/m
+  .220: 19,9047 + 120,7517 = 140,6564 × 1,45 = 203,9518 + 47,84 = 251,79 €/m
+  .230: 1,5483 + 3,2976 = 4,8459 × 1,45 = 7,0266 + 6,44 = 13,47 €/m
+- Frechen 2.27 (koszyk KFE) zmieni cenę przez miedź – pokaż przed/po z rozbiciem.
+- Pokaż stan i uwagę 1.1.2.1.230 oraz opis nadrzędny grupy KFE 01.13 (czy obejmuje wciąganie w rurę).
+- Wszystkie dotychczasowe testy zielone, żaden nie usunięty ani osłabiony.
+
+7. PEŁNA WYCENA NEUWIED F108543 (165 pozycji)
+- Po zaliczeniu punktu 6. Ten sam adapter (Adapter-003058), bez modelu 4B.
+- Usypianie i Windows Update wstrzymane na czas przebiegu, potem przywrócone.
+- Raport: stany pozycji, źródła cen i czasów, powody otwarcia wg rodziny, lista wycenionych (artykuł, cena zakupu, Cu, czas, cena €/jm, uwagi), suma netto wycenionych, czas przebiegu.
+- Wynik: „Entwurf zur Prüfung”. Bez Labelwina, bez importu, bez wysyłki.
+
+8. TRENING i 4B
+- Trening wyłączony do oceny wyniku Neuwied przez użytkownika.
+- Test 4 wariantów (4B) dopiero po tej ocenie.
+```
