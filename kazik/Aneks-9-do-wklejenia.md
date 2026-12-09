@@ -65,3 +65,20 @@ Jeden raport w ścieżce roboczej i krótkie podsumowanie w odpowiedzi:
 - wynik pięciu pozycji Frechen;
 - lista jednostek z obu ofert;
 - punkty, w których czekasz na moją decyzję.
+
+---
+
+# Poprawka wdrożenia E.6 (po zatrzymaniu na teście „ohne Formstücke”)
+
+Pierwsze wdrożenie E.6 dopuściło koszyk KFE z zapisem „ohne Formstücke” mimo wymaganego „Sonderformstück”. Wcześniejszy test to wykrył, wdrożenie zostało zatrzymane, a pliki produkcyjne przywrócone z kopii. Poniższy tekst jest poleceniem poprawki.
+
+```text
+Poprawka wdrożenia E.6, moje „jedziemy” dla tej zmiany:
+- Zasada E.6 punkt 4 ma pierwszeństwo przed punktem 3. Jeśli KFE wprost wyłącza element wymagany przez LV („ohne …”, „nicht enthalten”, „ausgenommen”, „zuzüglich”, „gesondert”), to jest sprzeczność i pozycja zostaje otwarta. Milczenie KFE to tylko brak jakiejkolwiek wzmianki.
+- Wymagany przez LV element, który jest osobnym przedmiotem z własnym materiałem (np. Sonderformstück, Formstück, Abzweig, Bogen), nie jest robotą towarzyszącą z punktu 3. Bez dowodu zostawia pozycję otwartą.
+- Wcześniejszy test z „ohne Formstücke” ma przejść bez żadnej zmiany w teście.
+- Dodaj test: koszyk KFE milczy o kapturkach → wyceniona z uwagą; koszyk KFE pisze „ohne Schutzkappen” przy wymaganych kapturkach → otwarta.
+- Kolejność jak w Aneksie nr 9: kopie z SHA-256, wszystkie testy przed i po, zatrzymanie przy każdym błędzie wcześniejszego testu.
+- Przed ponownym wdrożeniem potwierdź, że SHA-256 plików produkcyjnych zgadzają się ze stanem sprzed E.6.
+Potem powtórz próbę pięciu pozycji Frechen.
+```
