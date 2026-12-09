@@ -134,3 +134,19 @@ Testy: 1.1.2.3.20 (Doppelsteckdose Hager A1 + 8 m NYM-J 3x2,5) wyceniona z rozbi
 Raport: ile wycenionych przed/po, każda nowo wyceniona z rozbiciem części (artykuł, cena, Cu, ilość, czas, cena €/jm), tabela czasu etapów.
 Wszystkie testy zielone. Czekaj na moją ocenę przed dalszą wyceną.
 ```
+
+---
+
+## Przebieg próby po zatrzymaniu Neuwied (2026-12-09)
+
+- Pełna Neuwied zatrzymana po zapisie pozycji 80; 80 checkpointów z SHA-256. Usypianie i Windows Update przywrócone, trening zatrzymany, nadzór przebiegu usunięty.
+- Punkty 1–4 wdrożone, 66 testów zaliczonych.
+- Kontrola kabli: 199,03 / 251,79 / 13,47 €/m – zgodne.
+- 1.1.2.3.20 (Doppelsteckdose Hager A1 + Rahmen + Schalterdose + 8 m NYM-J 3x2,5): **97,23 €/szt.**, osobne dowody dla czterech składników. Zgrubna ocena rzędu wielkości: materiał ok. 40 € po ×1,45, robocizna ok. 57 € (ok. 37 min) – wiarygodne; dokładne sprawdzenie po rozbiciu w raporcie.
+- 1.1.2.1.170 (Stromkreiszuleitung bez długości): otwarta – zgodnie z regułą.
+- Kontrola Frechen wykazała, że uwaga P5 o IP 44 dla osprzętu trafiała do pozycji koryta – poprawione.
+- Korekta: Codex chciał zachować stare ceny kontroli Frechen i przeliczyć tylko uwagi. Polecono przeliczyć 5 kontroli Frechen i 3 kable w całości ostateczną wersją kodu, z ceną i uwagami przed/po oraz SHA-256 kodu.
+- Codex miał w źródłach nieaktualną kopię Aneksu 11 (bez sekcji „Decyzja: zatrzymać pełną Neuwied”) – pracował z treści wklejonej w czacie.
+- Postęp: o 18:10 19 z 45 pozycji, średnio **39,7 s/poz.** (przed zmianami ok. 88 s) – wczesne zakończenie przyspieszyło ok. dwukrotnie. Szacowany koniec ok. 18:50. Usypianie wyłączone na czas próby, skrypt `czuwaj-zasilanie.ps1` przywraca 120 min po zakończeniu.
+
+Do sprawdzenia w raporcie końcowym: liczba wycenionych pozycji 4449 (przed: 0), rozbicie zestawu 97,23 € co do centa, ceny 5 kontroli Frechen (2.27 = 26,26 €/m), brak cen z internetu, tabela czasu etapów.
