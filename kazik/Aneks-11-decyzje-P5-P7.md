@@ -187,3 +187,30 @@ Uwaga „Leitungsquerschnitt angenommen: <typ>”. Moc powyżej 28 kW lub brak m
 Raport: wycenione przed/po, każda nowo wyceniona z rozbiciem (artykuły, ceny, Cu, długość, przekrój, czas, cena €/jm, uwagi), lista pozostałych otwartych z powodem, tabela czasu etapów.
 Trening wyłączony. Usypianie zablokowane na czas próby i przywrócone po niej.
 ```
+
+---
+
+## Diagnoza wolnego modelu (82 s/wywołanie) – blok do wklejenia
+
+Stan: thinking już wyłączony (hipoteza obalona); Codex testuje 4 vs 8 wątków CPU. Przyczyna nieznana – pełny pomiar.
+
+```
+Przerwij test wątków. Zrób pełną diagnozę czasu modelu – tylko pomiar, bez zmiany wycen i bez zmiany kodu produkcyjnego (osobny skrypt w tmp/).
+
+A. Stan obecny – dla 3 rzeczywistych wywołań z próby (różne pozycje), tabela:
+1. Tokeny promptu (wejście) i tokeny odpowiedzi (wyjście).
+2. Czas prefill (przetwarzanie promptu) i czas generowania osobno; tokeny/s dla obu.
+3. Ustawienia: biblioteka i wersja (transformers/llama.cpp/Ollama), dtype (float32/bf16/int8/Q4), urządzenie (CPU/GPU), torch.get_num_threads(), max_new_tokens, num_beams, do_sample, use_cache.
+4. Czy model i adapter LoRA są ładowane raz na przebieg, czy przy każdym wywołaniu. Czy adapter jest scalony (merge_and_unload) czy działa jako nakładka.
+5. Co jest w prompcie: ile znaków instrukcji, ile kandydatów DATANORM/KFE, ile tekstu LV. Pokaż 1 pełny prompt.
+6. Sprzęt: model CPU, liczba rdzeni/wątków, RAM, obciążenie CPU podczas wywołania.
+
+B. Eksperymenty na tych samych 3 wywołaniach (każdy osobno, zmierz czas i porównaj odpowiedź z obecną):
+1. Adapter scalony z modelem (merge_and_unload).
+2. max_new_tokens ograniczone do długości potrzebnej na odpowiedź JSON (+20%).
+3. Prompt skrócony: max 10 najlepszych kandydatów, tekst LV bez powtórzeń.
+4. bf16 zamiast float32 (jeśli CPU obsługuje).
+5. Tylko pomiar porównawczy szybkości: ten sam model bazowy Qwen3-0.6B w Ollamie (GGUF Q8), lokalnie 127.0.0.1, bez adaptera – tokeny/s.
+
+C. Wynik: tabela eksperyment → czas, czy odpowiedź identyczna. Wskaż przyczynę (fakt z pomiaru) i propozycję zmiany dającej największy zysk przy identycznych decyzjach. Nie wdrażaj bez mojej akceptacji. Potem kontynuuj punkt 6 (próba 40 pozycji) na obecnych ustawieniach.
+```
